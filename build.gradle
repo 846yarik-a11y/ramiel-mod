@@ -1,0 +1,42 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.78'
+}
+
+version = '1.0.0'
+group = 'com.example.ramiel'
+
+base {
+    archivesName = 'ramiel'
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+neoForge {
+    // Any 21.1.x build works for Minecraft 1.21.1 - bump to the latest if you like.
+    version = '21.1.172'
+
+    runs {
+        client {
+            client()
+        }
+        server {
+            server()
+            programArguments.add('--nogui')
+        }
+    }
+
+    mods {
+        ramiel {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}

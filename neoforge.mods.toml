@@ -1,0 +1,26 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "MIT"
+
+[[mods]]
+modId = "ramiel"
+version = "1.0.0"
+displayName = "Ramiel"
+description = '''
+Adds a giant replica of Ramiel, the 5th Angel from Neon Genesis Evangelion.
+It shapeshifts, fires a giant positron-style beam with huge explosions, and drills down to anyone hiding too deep underground.
+'''
+
+[[dependencies.ramiel]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1.0,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.ramiel]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1,1.22)"
+ordering = "NONE"
+side = "BOTH"
